@@ -784,6 +784,7 @@
     /* 代码块与高亮样式 */
     .bubble-content pre {
       background: #1e1e24 !important;
+      color: #e6edf3 !important;
       border-radius: 8px;
       padding: 14px 16px;
       margin: 12px 0;
@@ -792,6 +793,28 @@
       white-space: pre-wrap;
       position: relative;
     }
+
+    .bubble-content pre code {
+      color: #e6edf3 !important;
+      background: transparent !important;
+    }
+
+    .bubble-content pre code .hljs-keyword,
+    .bubble-content pre code .hljs-selector-tag,
+    .bubble-content pre code .hljs-doctag { color: #ff7b72 !important; }
+    .bubble-content pre code .hljs-title,
+    .bubble-content pre code .hljs-title.class_,
+    .bubble-content pre code .hljs-title.function_ { color: #d2a8ff !important; }
+    .bubble-content pre code .hljs-string,
+    .bubble-content pre code .hljs-regexp { color: #a5d6ff !important; }
+    .bubble-content pre code .hljs-number,
+    .bubble-content pre code .hljs-literal,
+    .bubble-content pre code .hljs-attr,
+    .bubble-content pre code .hljs-variable.constant_ { color: #79c0ff !important; }
+    .bubble-content pre code .hljs-comment { color: #8b949e !important; font-style: italic; }
+    .bubble-content pre code .hljs-built_in,
+    .bubble-content pre code .hljs-type { color: #ffa657 !important; }
+    .bubble-content pre code .hljs-subst { color: #e6edf3 !important; }
 
     .bubble-content code {
       font-family: "JetBrains Mono", Consolas, Monaco, "Courier New", monospace;
@@ -895,7 +918,7 @@
       <select id="convSelect">
         <option value="">Loading conversations...</option>
       </select>
-      <select id="langSelect" style="max-width: 105px;" title="Switch Language">
+      <select id="langSelect" style="max-width: 122px;" title="Switch Language">
         <option value="en">🌐 English</option>
         <option value="zh">🌐 简体中文</option>
       </select>
@@ -1205,22 +1228,31 @@
           .replace(/'/g, '&#39;');
       }
 
-      // 配置 marked 与 highlight.js
+      // 配置 marked 与 highlight.js（兼容新版 marked：使用自定义 renderer.code）
       if (window.marked) {
+        const renderer = new marked.Renderer();
+        renderer.code = function(code, infostring) {
+          // 兼容 marked v12+ 传入 token 对象 ({ text, lang })
+          const rawCode = typeof code === 'object' && code !== null ? (code.text || '') : String(code || '');
+          const lang = (typeof code === 'object' && code !== null ? code.lang : infostring) || '';
+          const cleanLang = lang.trim().split(/\s+/)[0];
+          let highlighted = escapeHtml(rawCode);
+          if (window.hljs) {
+            try {
+              if (cleanLang && hljs.getLanguage(cleanLang)) {
+                highlighted = hljs.highlight(rawCode, { language: cleanLang }).value;
+              } else {
+                highlighted = hljs.highlightAuto(rawCode).value;
+              }
+            } catch (e) {}
+          }
+          const langClass = cleanLang ? ` language-${escapeHtml(cleanLang)}` : '';
+          return `<pre><code class="hljs${langClass}">${highlighted}</code></pre>\n`;
+        };
         marked.setOptions({
           gfm: true,
           breaks: true,
-          highlight: function(code, lang) {
-            if (lang && window.hljs && hljs.getLanguage(lang)) {
-              try {
-                return hljs.highlight(code, { language: lang }).value;
-              } catch (e) {}
-            }
-            if (window.hljs) {
-              return hljs.highlightAuto(code).value;
-            }
-            return code;
-          }
+          renderer
         });
       }
 
