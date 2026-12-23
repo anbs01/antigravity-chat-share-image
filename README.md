@@ -13,6 +13,19 @@
   <b>English</b> · <a href="./README.zh-CN.md">简体中文</a>
 </p>
 
+## 📸 Preview
+
+| Dark Theme | Light Theme |
+| :---: | :---: |
+| <img src="assets/preview-dark.png" width="380" alt="Dark Theme Card Preview" /> | <img src="assets/preview-light.png" width="380" alt="Light Theme Card Preview" /> |
+
+<details>
+<summary>Sidecar panel screenshot</summary>
+<p align="center">
+  <img src="assets/preview-panel.png" width="420" alt="Sidecar Control Panel" />
+</p>
+</details>
+
 ---
 
 ## 🌟 Overview & Key Motivation
@@ -46,28 +59,23 @@ After extensive coding and debugging sessions with AI assistants, sharing length
 - High-fidelity monospaced code blocks with syntax highlighting, clean table grids, and blockquote accents.
 
 ### 5. Dual-Channel Export: Clipboard & Physical Downloads
-- **📋 Copy to Clipboard**: Supports direct Win32 clipboard injection via PowerShell WinForms streams, bypassing browser focus restrictions.
-- **💾 Save / Download All PNGs**: Directly writes PNG files to the operating system's `Downloads` directory and automatically highlights the files in Windows Explorer.
+- **📋 Copy to Clipboard**: Browser Clipboard API out of the box, plus direct Win32 clipboard injection via PowerShell WinForms on Windows to bypass Webview focus restrictions.
+- **💾 Save / Download All PNGs**: Directly writes PNG files to your `Downloads` directory across platforms (and automatically highlights the files in Windows Explorer).
 
 ---
 
 ## 📦 Installation
 
-### Method 1: Antigravity CLI (Recommended · One-Line Install)
-Run the following official CLI command in your terminal to automatically download, install, and register the plugin (cross-platform):
+### One-Line Install (Recommended)
+Run the official Antigravity CLI command to automatically download, install, and enable the plugin (Windows / macOS / Linux):
 ```bash
 agy plugin install https://github.com/anbs01/antigravity-chat-share-image
 ```
 
-### Method 2: Antigravity Marketplace (When Listed)
-Once approved and published to the official Agent Marketplace:
-1. Open Antigravity and navigate to the **Marketplace / Plugins** panel in the right sidebar.
-2. Search for `Chat to Image`.
-3. Click **Install** for instant activation.
+<details>
+<summary>No <code>agy</code> CLI? Expand manual installation (Git / ZIP)</summary>
 
-### Method 3: Quick Git Clone
-Run the following one-line command to install the plugin manually into your Antigravity plugins directory:
-
+#### Option A: Git Clone
 - **Windows (PowerShell)**:
   ```powershell
   git clone https://github.com/anbs01/antigravity-chat-share-image.git "$env:USERPROFILE\.gemini\config\plugins\chat-share-image"
@@ -77,12 +85,14 @@ Run the following one-line command to install the plugin manually into your Anti
   git clone https://github.com/anbs01/antigravity-chat-share-image.git ~/.gemini/config/plugins/chat-share-image
   ```
 
-### Method 4: Manual Installation via ZIP
-1. Download the latest release from the [GitHub Releases](https://github.com/anbs01/antigravity-chat-share-image/releases) page.
-2. Extract the archive into:
+#### Option B: Offline ZIP Install
+1. Download the archive from [GitHub Releases](https://github.com/anbs01/antigravity-chat-share-image/releases).
+2. Extract it, rename the folder to `chat-share-image`, and place it in your plugins directory (make sure `plugin.json` sits directly inside it):
    - **Windows**: `%USERPROFILE%\.gemini\config\plugins\chat-share-image`
    - **macOS / Linux**: `~/.gemini/config/plugins/chat-share-image`
-3. Reload Antigravity to activate the extension.
+3. Reload or restart Antigravity.
+
+</details>
 
 ---
 

@@ -13,6 +13,19 @@
   <a href="./README.md">English</a> · <b>简体中文</b>
 </p>
 
+## 📸 效果预览
+
+| 暗黑主题 (Dark) | 明亮主题 (Light) |
+| :---: | :---: |
+| <img src="assets/preview-dark.png" width="380" alt="暗黑主题长图卡片预览" /> | <img src="assets/preview-light.png" width="380" alt="明亮主题长图卡片预览" /> |
+
+<details>
+<summary>展开查看侧边栏操作面板截图</summary>
+<p align="center">
+  <img src="assets/preview-panel.png" width="420" alt="侧边栏操作面板截图" />
+</p>
+</details>
+
 ---
 
 ## 🌟 核心痛点与解决方案
@@ -46,28 +59,23 @@
 - 深度集成 JetBrains Mono 风格等宽代码高亮、Markdown 表格自适应折行与引用块美化，告别粗糙玩具风。
 
 ### 5. 双通道直通 · 剪贴板直发与 Downloads 物理落盘
-- **📋 复制长图 (直接发送)**：前端直写 + 本地 PowerShell WinForms 管道双通道保底，直接注入 Windows 系统剪贴板；
-- **💾 保存 / 打包全量 PNG**：突破 Webview 沙箱拦截，直接物理直写至系统的 `Downloads`（下载目录），并在写入完成后全自动呼出 Windows 文件资源管理器高亮选中刚导出的长图！
+- **📋 复制长图 (直接发送)**：全平台支持前端剪贴板直写；Windows 下额外提供 PowerShell WinForms 管道保底，绕过 Webview 焦点限制直写系统剪贴板；
+- **💾 保存 / 打包全量 PNG**：突破 Webview 沙箱拦截，全平台物理直写至系统 `Downloads`（下载目录），Windows 下导出完成后自动呼出文件资源管理器并高亮选中长图。
 
 ---
 
-## 📦 安装与配置
+## 📦 安装
 
-### 方式一：Antigravity CLI 命令行一键安装（推荐 · 最快捷）
-直接在终端中执行以下官方命令，即可全自动完成插件拉取、注册与启用（全平台通用）：
+### 一行命令安装（推荐）
+在终端中执行以下官方 CLI 命令，自动下载并启用插件（支持 Windows / macOS / Linux）：
 ```bash
 agy plugin install https://github.com/anbs01/antigravity-chat-share-image
 ```
 
-### 方式二：官方插件商店一键安装（审核收录后）
-官方插件商店审核收录后，无需离开编辑器即可一键完成安装：
-1. 打开 Antigravity IDE，在右侧侧边栏中切换至 **Plugins / Marketplace** 面板；
-2. 在搜索框中输入 `Chat to Image` 或 `会话长图`；
-3. 点击 **Install** 按钮即刻完成安装并自动加载。
+<details>
+<summary>没有安装 <code>agy</code> CLI？点此展开手动安装（Git / ZIP）</summary>
 
-### 方式三：Git 命令行手动克隆
-在终端中执行以下一行命令，将插件手动克隆至本地插件目录：
-
+#### 方式 A：Git 克隆
 - **Windows (PowerShell)**:
   ```powershell
   git clone https://github.com/anbs01/antigravity-chat-share-image.git "$env:USERPROFILE\.gemini\config\plugins\chat-share-image"
@@ -77,12 +85,14 @@ agy plugin install https://github.com/anbs01/antigravity-chat-share-image
   git clone https://github.com/anbs01/antigravity-chat-share-image.git ~/.gemini/config/plugins/chat-share-image
   ```
 
-### 方式四：Release 压缩包离线解压安装
-1. 从 [GitHub Releases](https://github.com/anbs01/antigravity-chat-share-image/releases) 页面下载最新发布的源码包或 Release ZIP；
-2. 将压缩包解压至以下对应系统的插件目录：
+#### 方式 B：ZIP 离线解压
+1. 前往 [GitHub Releases](https://github.com/anbs01/antigravity-chat-share-image/releases) 下载压缩包。
+2. 解压后将文件夹重命名为 `chat-share-image`，放入插件目录（确保里面直接能看到 `plugin.json`）：
    - **Windows**: `%USERPROFILE%\.gemini\config\plugins\chat-share-image`
    - **macOS / Linux**: `~/.gemini/config/plugins/chat-share-image`
-3. 重启或重新加载 Antigravity 即可。
+3. 重启或重新加载 Antigravity。
+
+</details>
 
 ---
 
